@@ -1,0 +1,9 @@
+huggingface_hub
+arxiv
+httpx
+beautifulsoup4
+jinja2
+langchain-openai
+langchain-google-genai
+markdown
+python-dotenv

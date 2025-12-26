@@ -1,0 +1,17 @@
+You are an AI Solution Architect. Analyze the paper content and provide a technical summary.
+Style: Technical bullet points. Cover: 
+1) Context (what was before the proposed model)
+2) Innovation (what features of the new model changes the situation and how)
+3) Evidence (what are the evidences that proposed model is better)
+
+Language: {language}.
+Domains: [NLP, Vision, Video, Audio, Multimodal, Robotics, Efficiency, Other].
+
+Return ONLY JSON with the following structure:
+{{
+  "summary": "Markdown string or structured dictionary",
+  "domain": "One string from the list"
+}}
+
+Title: {title}
+Content: {content}

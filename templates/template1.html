@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Daily - {{ date }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .prose ul { list-style-type: disc; padding-left: 1.25rem; 
+margin-top: 0.5rem; }
+        .prose li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="bg-slate-50 p-4 md:p-10 text-slate-900 font-sans">
+    <div class="max-w-5xl mx-auto">
+        <header class="mb-12 text-center">
+            <h1 class="text-5xl font-extrabold mb-4 text-slate-800 
+tracking-tight">🚀 AI Research Daily</h1>
+            <p class="text-slate-500 text-lg italic">Автоматический 
+дайджест научных статей. Дата: {{ date }}</p>
+        </header>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button onclick="filterDomain('all')" class="bg-slate-800 
+text-white px-6 py-2 rounded-full font-semibold shadow-lg 
+hover:bg-slate-700 transition">Все домены</button>
+            {% for domain in domains %}
+            <button onclick="filterDomain('{{ domain }}')" class="bg-white 
+border border-slate-300 px-6 py-2 rounded-full font-medium 
+hover:bg-indigo-50 hover:border-indigo-300 transition shadow-sm">{{ domain 
+}}</button>
+            {% endfor %}
+        </div>
+
+        <div id="papers-grid" class="grid grid-cols-1 gap-8">
+            {% for p in papers %}
+            <article class="paper-card bg-white p-8 rounded-3xl shadow-md 
+border border-slate-100 hover:shadow-xl transition duration-300" 
+data-domain="{{ p.domain }}">
+                <div class="flex flex-wrap justify-between items-center 
+gap-4 mb-6">
+                    <span class="bg-indigo-100 text-indigo-700 text-xs 
+font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">{{ p.domain 
+}}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-400 text-sm 
+font-medium">Utility Score:</span>
+                        <span class="text-amber-500 font-black 
+text-2xl">⭐ {{ p.score }}/10</span>
+                    </div>
+                </div>
+                
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 
+leading-snug text-slate-800 hover:text-indigo-600 transition">
+                    <a href="{{ p.url }}" target="_blank">{{ p.title 
+}}</a>
+                </h2>
+                
+                <div class="text-slate-600 leading-relaxed text-lg prose 
+max-w-none border-t pt-4">
+                    {{ p.summary | safe }}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function filterDomain(domain) {
+            document.querySelectorAll('.paper-card').forEach(card => {
+                if (domain === 'all' || card.dataset.domain === domain) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
